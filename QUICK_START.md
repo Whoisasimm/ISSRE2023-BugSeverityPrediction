@@ -132,7 +132,7 @@ python -c "import torch; print('GPU:', torch.cuda.is_available())"
 - 📄 [Full README](README.md)
 - ❓ [FAQ](FAQ.md)
 - 🤝 [Contributing](CONTRIBUTING.md)
-- 🐛 [Issues](https://github.com/EhsanMashhadi/ISSRE2023-BugSeverityPrediction/issues)
+- 🐛 [Issues](https://github.com/Whoisasimm/ISSRE2023-BugSeverityPrediction/issues)
 - 📖 [Paper](https://arxiv.org/abs/2309.03044)
 
 ---

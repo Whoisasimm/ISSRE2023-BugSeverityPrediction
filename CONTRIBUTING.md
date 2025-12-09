@@ -86,7 +86,7 @@ Enhancement suggestions are welcome! Please provide:
 
 1. **Fork and clone the repository:**
    ```bash
-   git clone https://github.com/YOUR-USERNAME/ISSRE2023-BugSeverityPrediction.git
+   git clone https://github.com/Whoisasimm/ISSRE2023-BugSeverityPrediction.git
    cd ISSRE2023-BugSeverityPrediction
    ```
 

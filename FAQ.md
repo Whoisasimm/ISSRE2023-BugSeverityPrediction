@@ -188,7 +188,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines. We welcome:
 
 ### I found a bug, what should I do?
 
-1. Check if it's already reported in [Issues](https://github.com/EhsanMashhadi/ISSRE2023-BugSeverityPrediction/issues)
+1. Check if it's already reported in [Issues](https://github.com/Whoisasimm/ISSRE2023-BugSeverityPrediction/issues)
 2. If not, create a new issue with:
    - Clear description
    - Steps to reproduce

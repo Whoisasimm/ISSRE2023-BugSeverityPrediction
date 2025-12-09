@@ -14,7 +14,7 @@ authors:
     family-names: Hemmati
     email: hadi.hemmati@ucalgary.ca
     affiliation: University of Calgary
-repository-code: 'https://github.com/EhsanMashhadi/ISSRE2023-BugSeverityPrediction'
+repository-code: 'https://github.com/Whoisasimm/ISSRE2023-BugSeverityPrediction'
 url: 'https://arxiv.org/abs/2309.03044'
 abstract: >-
   This repository contains the implementation and datasets for predicting bug 

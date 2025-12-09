@@ -86,7 +86,7 @@ ISSRE2023-BugSeverityPrediction/
 
 1. **Clone the repository**
    ```bash
-   git clone git@github.com:EhsanMashhadi/ISSRE2023-BugSeverityPrediction.git
+   git clone https://github.com/Whoisasimm/ISSRE2023-BugSeverityPrediction.git
    cd ISSRE2023-BugSeverityPrediction
    ```
 
@@ -341,9 +341,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📬 Contact
 
-- **Author:** Ehsan Mashhadi
-- **GitHub:** [@EhsanMashhadi](https://github.com/EhsanMashhadi)
-- **Issues:** Please use [GitHub Issues](https://github.com/EhsanMashhadi/ISSRE2023-BugSeverityPrediction/issues)
+- **Repository Maintainer:** [@Whoisasimm](https://github.com/Whoisasimm)
+- **Original Authors:** Ehsan Mashhadi, Hadi Hemmati (University of Calgary)
+- **Issues:** Please use [GitHub Issues](https://github.com/Whoisasimm/ISSRE2023-BugSeverityPrediction/issues)
 
 ---
 
