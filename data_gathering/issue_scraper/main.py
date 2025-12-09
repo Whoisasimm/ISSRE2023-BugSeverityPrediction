@@ -21,7 +21,6 @@ logging.basicConfig(
 
 logger = logging.getLogger('LOGGER_NAME')
 
-
 def scrape_d4j_issues():
     source_forge_issues = ScrapeSourceForgeIssues()
     jira_scraper = ScrapeJiraIssues()
@@ -30,8 +29,7 @@ def scrape_d4j_issues():
     total_label_count = 0
 
     bugs = [[config.PROJECT_NAME_CSV_COL, config.PROJECT_VERSION_CSV_COL, config.PROJECT_IssueTracker_CSV_COL,
-             config.PROJECT_URL_CSV_COL,
-             config.PROJECT_Severity_CSV_COL]]
+             config.PROJECT_URL_CSV_COL, config.PROJECT_Severity_CSV_COL]]
 
     for project in config.d4j_projects:
         sfg_ids = 0
@@ -39,8 +37,11 @@ def scrape_d4j_issues():
         jira_ids = 0
         urls = defects4j.get_project_urls(project)
         for id_url in urls:
-            project_id = id_url.split(",")[0]
-            project_url = id_url.split(",")[1]
+            parts = id_url.split(",")
+            if len(parts) < 2 or not parts[1]:
+                continue  # skip lines without enough information
+            project_id = parts[0]
+            project_url = parts[1]
             severity = None
             issue_tracker = None
 
@@ -62,11 +63,10 @@ def scrape_d4j_issues():
                 total_label_count += 1
 
             logger.info(
-                msg="Project Name: {}, Project Id: {}, Issue Tracker: {}, Project Url: {}, Severity: {}".format(project,
-                                                                                                                project_id,
-                                                                                                                issue_tracker,
-                                                                                                                project_url,
-                                                                                                                severity))
+                msg="Project Name: {}, Project Id: {}, Issue Tracker: {}, Project Url: {}, Severity: {}".format(
+                    project, project_id, issue_tracker, project_url, severity
+                )
+            )
 
             bugs.append([project, project_id, issue_tracker, project_url, severity])
 
@@ -76,11 +76,9 @@ def scrape_d4j_issues():
         csv_writer = csv.writer(file, delimiter=",")
         csv_writer.writerows(bugs)
 
-
 def unify_d4j_issues():
     df = defects4j.unify_d4j()
     df.to_csv(os.path.join(config.DATA_DIR, config.D4J_FILE), index=False)
-
 
 def scrape_bugs_jar_issues():
     jira_issue = ScrapeJiraIssues()
@@ -92,20 +90,20 @@ def scrape_bugs_jar_issues():
             severity = jira_issue.get_severity(url="https://issues.apache.org/jira", issue=issue_id)
             bugs.append([project_name, branch_name, severity])
             logger.info(
-                msg="Project Name: {}, Branch Name: {}, Severity: {}".format(project_name,
-                                                                             branch_name,
-                                                                             severity))
+                msg="Project Name: {}, Branch Name: {}, Severity: {}".format(
+                    project_name, branch_name, severity
+                )
+            )
     if not os.path.exists(os.path.join(config.DATA_DIR)):
         os.makedirs(os.path.join(config.DATA_DIR))
     with open(os.path.join(config.DATA_DIR, config.BUGS_JAR_FILE), "w") as file:
         csv_writer = csv.writer(file, delimiter=",")
         csv_writer.writerows(bugs)
 
-
 if __name__ == '__main__':
-    logger.info(msg="Defect4J issue scraper starts. It may take several minutes..."+"\n"+"-"*100)
+    logger.info(msg="Defect4J issue scraper starts. It may take several minutes..." + "\n" + "-" * 100)
     scrape_d4j_issues()
     unify_d4j_issues()
-    logger.info("Bugs.jar issue scraper starts. It may take several minutes..."+"\n"+"-"*100)
+    logger.info("Bugs.jar issue scraper starts. It may take several minutes..." + "\n" + "-" * 100)
     scrape_bugs_jar_issues()
     checkout_projects()

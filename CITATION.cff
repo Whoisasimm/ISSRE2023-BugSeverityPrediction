@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+title: Bug Severity Prediction Using Source Code Metrics and Deep Learning
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Ehsan
+    family-names: Mashhadi
+    email: ehsan.mashhadi1@ucalgary.ca
+    affiliation: University of Calgary
+    orcid: 'https://orcid.org/0009-0008-8848-2423'
+  - given-names: Hadi
+    family-names: Hemmati
+    email: hadi.hemmati@ucalgary.ca
+    affiliation: University of Calgary
+repository-code: 'https://github.com/EhsanMashhadi/ISSRE2023-BugSeverityPrediction'
+url: 'https://arxiv.org/abs/2309.03044'
+abstract: >-
+  This repository contains the implementation and datasets for predicting bug 
+  severity in software systems using traditional source code metrics and deep 
+  learning approaches. We explore the effectiveness of CodeBERT-based models 
+  and their integration with source code metrics for bug severity classification.
+keywords:
+  - bug severity prediction
+  - machine learning
+  - deep learning
+  - CodeBERT
+  - source code metrics
+  - software engineering
+  - empirical software engineering
+license: MIT
+version: 1.0.0
+date-released: '2023-09-06'
+preferred-citation:
+  type: conference-paper
+  authors:
+    - given-names: Ehsan
+      family-names: Mashhadi
+      affiliation: University of Calgary
+    - given-names: Hadi
+      family-names: Hemmati
+      affiliation: University of Calgary
+  title: Bug Severity Prediction Using Source Code Metrics and Deep Learning
+  conference:
+    name: 2023 IEEE 34th International Symposium on Software Reliability Engineering (ISSRE)
+  year: 2023
+  doi: 10.1109/ISSRE59848.2023.00031
+  url: 'https://ieeexplore.ieee.org/document/10301266'

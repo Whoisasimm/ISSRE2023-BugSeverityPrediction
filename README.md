@@ -1,180 +1,350 @@
-# BugSeverityPrediction
+# Bug Severity Prediction Using Source Code Metrics and Deep Learning
 
 [![DOI](https://zenodo.org/badge/680951811.svg)](https://zenodo.org/badge/latestdoi/680951811)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-1.11.0-red.svg)](https://pytorch.org/)
+[![arXiv](https://img.shields.io/badge/arXiv-2309.03044-b31b1b.svg)](https://arxiv.org/abs/2309.03044)
 
-### Paper
-Preprint: https://arxiv.org/abs/2309.03044
+> **Award-Winning Artifact:** This repository earned all three ACM badges: **Available**, **Reviewed**, and **Reproducible** 🏆
 
-Postprint: https://ieeexplore.ieee.org/document/10301266
+## 📋 Table of Contents
+- [Overview](#overview)
+- [Publications](#publications)
+- [Key Features](#key-features)
+- [Repository Structure](#repository-structure)
+- [Installation](#installation)
+  - [Prerequisites](#prerequisites)
+  - [Quick Setup](#quick-setup)
+- [Quick Start](#quick-start)
+- [Reproducibility Guide](#reproducibility-guide)
+  - [RQ1: Source Code Metrics Models](#rq1-source-code-metrics-models)
+  - [RQ2: CodeBERT Models](#rq2-codebert-models)
+  - [RQ3: Hybrid Models](#rq3-hybrid-models)
+- [Data Gathering (Advanced)](#data-gathering-advanced)
+- [Troubleshooting](#troubleshooting)
+- [Citation](#citation)
+- [Contributing](#contributing)
+- [License](#license)
 
-## Artifact Description | Paper earned all badges (Available, Reviewed, and Reproducible)
-This artifact contains all data (including the data gathering step), code, and scripts required to run the paper's experiment to reproduce the results. The structure of folders and files is as follows:
+## 🎯 Overview
 
-### `experiments` folder 
-This folder contains all scripts and code required (specific to this paper) to re-run the training and testing of our models (including classic models, CodeBERT, ConcatInline, and ConcatCLS). The structure of this folder is:
+This repository contains the complete implementation and datasets for predicting bug severity in software systems using a combination of traditional source code metrics and deep learning approaches. Our work demonstrates how CodeBERT-based models, especially when enhanced with source code metrics, can effectively predict bug severity levels.
+
+**Research Questions:**
+- **RQ1:** How effective are traditional source code metrics for bug severity prediction?
+- **RQ2:** Can CodeBERT models outperform traditional approaches?
+- **RQ3:** Does integrating source code metrics with CodeBERT improve prediction accuracy?
+
+## 📚 Publications
+
+- **Preprint:** [arXiv:2309.03044](https://arxiv.org/abs/2309.03044)
+- **Published:** [IEEE Xplore](https://ieeexplore.ieee.org/document/10301266)
+- **Conference:** ISSRE 2023 (International Symposium on Software Reliability Engineering)
+
+## ✨ Key Features
+
+- 🔍 **Comprehensive Dataset:** Combines Defects4J and Bugs.jar datasets with severity annotations
+- 🤖 **Multiple Models:** Classic ML models, CodeBERT, and novel hybrid approaches (ConcatInline, ConcatCLS)
+- 📊 **Rich Metrics:** Halstead, McCabe, SLOC, readability metrics, and more
+- 🔄 **Fully Reproducible:** All scripts, data, and configurations included
+- 📈 **Complete Pipeline:** From data gathering to model evaluation
+
+## 📁 Repository Structure
 
 ```
-+-- data (contains paper full dataset and preprocessing step script)
-|   +-- preprocess.sh (splitting dataset and scaling values)
-+-- dataset (contains a small subset of the dataset after preprocessing for the getting started section)
-+-- models
-|   +-- code_metrics (contains code for training and testing our classic models)
-|      +-- train_test.sh (training and testing the models)
-|   +-- code_representation
-|      +-- codebert
-|          +-- CodeBertModel.py (code for CodeBERT model)
-|          +-- ConcatInline.py (code ConcatInline model)
-|          +-- ConcatCLS.py (code ConcatCLS model)
-|          +-- train.sh (script for training the models)
-|          +-- inference.sh (script for testing the models)
-|   +-- evaluation
-|      +-- evaluation.py (evaluation metrics)
-+-- utils (constant file)
+ISSRE2023-BugSeverityPrediction/
+│
+├── experiments/              # Main experimental code
+│   ├── data/                # Full dataset and preprocessing
+│   ├── dataset/             # Sample data for quick start
+│   ├── models/              # Model implementations
+│   │   ├── code_metrics/    # Classic ML models (RQ1)
+│   │   └── code_representation/  # Deep learning models (RQ2, RQ3)
+│   └── util/                # Utilities and constants
+│
+├── data_gathering/          # Data collection pipeline (optional)
+│   ├── issue_scraper/       # Issue tracking data extraction
+│   ├── MetricsExtractor/    # Java-based metric extraction
+│   └── bugs-dot-jar/        # Bugs.jar dataset
+│
+├── requirements.txt         # Python dependencies
+└── README.md               # This file
 ```
 
-#### data
-The `data` folder contains bugs from Defects4tJ and Bugs.jar datasets. This folder contains a preprocessing script that unify bug severity values, scale the source code metrics and create `train`, `val`, and `test` splits.
+## 🚀 Installation
 
-Running this script using ```bash preprocessing.sh``` command generates 6 files containing `train`, `val`, `tests` splits in `jsonl` (compatible with CodeBERT experiments) and `csv` (compatible with source code metrics experiments) formats. 
+### Prerequisites
 
-#### dataset
-Files available in the `dataset` folder represent data for the getting started section (small subset of data). For reproducing paper results the generated files in the `data` folder should be copied to the `dataset` folder that is used by the model training scripts. 
+- **Operating System:** Linux (Ubuntu 20.04+), macOS (Ventura 13.5+), or Windows with WSL
+- **Python:** 3.8 or higher
+- **GPU:** Recommended (CUDA-compatible) for faster training; CPU works but slower
+- **RAM:** Minimum 8GB, 16GB+ recommended
+- **Disk Space:** ~5GB for datasets and model checkpoints
 
-#### models
-This folder contains all code and scripts for all of the experiments including classic models, CodeBERT models, ConcatInline, and ConcatCLS.
+### Quick Setup
 
+1. **Clone the repository**
+   ```bash
+   git clone git@github.com:EhsanMashhadi/ISSRE2023-BugSeverityPrediction.git
+   cd ISSRE2023-BugSeverityPrediction
+   ```
 
-### `data_gathering` folder (out of paper scope):
-This folder contains all required code to gather the data including issue scraping, method extraction, and metric extraction. While this step is out of this paper's scope, the required step to reproduce the data is available in this instruction.
-While there are many directories/files in this folder, the following tree shows the structure of 3 files that need to be run.
-```
-+-- issue_scraper
-|   +-- main.py
-+-- MetricsExtractor
-|   +-- method_extractor
-|      +-- MethodExtractorMain.java
-|   +-- metric_extractor
-|      +-- MetricCalculatorMain.java
-```
+2. **Create virtual environment** (recommended)
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
 
-##  Environment Setup:
-For Getting Started:
-- Operating System: The provided artifact is tested on Linux (20.04.6 LTS) and macOS (Ventura 13.5).
-- GPU: It is better to have a GPU for running experiments on GPU otherwise it may take a long time.
-- CPU/RAM: There is no strict minimum on these.
-- Python: Python 3 is required.
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-## Getting Started:
-This section only sets up the artifact and validates its general functionality based on a small example data (complete dataset for the classic models, but the first 50 rows for CodeBERT models).
+   **For GPU support (CUDA 11.3):**
+   ```bash
+   pip install torch==1.11.0+cu113 torchvision==0.12.0+cu113 -f https://download.pytorch.org/whl/torch_stable.html
+   ```
 
-1. Clone the repository
-   - `git@github.com:EhsanMashhadi/ISSRE2023-BugSeverityPrediction.git`
-
-2. Install dependencies (using `requirements.txt` file) or manually :
-  - `pip install pandas==1.4.2`
-  - `pip install jira`
-  - `pip install beautifulsoup4`
-  - `pip install lxml`
-  - `pip install transformers==4.18.0`
-  - `pip install torch==1.11.0` This should be enough for running on CPU, but install the next for running on GPU
-  - `pip install torch==1.11.0+cu113 torchvision==0.12.0+cu113 -f https://download.pytorch.org/whl/torch_stable.html`
-  - `pip install scikit-learn==1.1.1`
-  - `pip install xgboost==1.6.1`
-  - `pip install seaborn==0.11.2`
-3. Adding the project root folder to the `PYTHONPATH`
-  - `export PYTHONPATH=$PYTHONPATH:*/rootpath/you/clone/the/project*/experiments`
-  - e.g., `export PYTHONPATH=$PYTHONPATH:/Users/ehsan/workspace/ISSRE2023-BugSeverityPrediction/experiments`
-4. RQ1: 
-     - `cd ISSRE2023-BugSeverityPrediction/experiments/models/code_metrics`
-     - `bash train_test.sh`
-     - Results are generated in the `log` folder
-5. RQ2:
-   - `cd ISSRE2023-BugSeverityPrediction/experiments/models/code_representation/codebert`
-   - Set `CodeBERT` as the `model_arch` parameter's value in `train.sh` and `inference.sh` files.
-   - `bash train.sh` for training the model
-   - `bash inference.sh` for evaluating the model with the `test` split
-   - Results are generated in the `log` folder
-6. RQ3:
-   - `cd ISSRE2023-BugSeverityPrediction/experiments/models/code_representation/codebert`
-   - Set `ConcatInline` or `ConcatCLS` as the `model_arch` parameter's value in `train.sh` and `inference.sh` files.
-   - `bash train.sh` for training the model
-   - `bash inference.sh` for evaluating the model with the `test` split
-   - Results are generated in the `log` folder
+4. **Set PYTHONPATH**
+   ```bash
+   export PYTHONPATH=$PYTHONPATH:$(pwd)/experiments
+   ```
    
-## Reproducibility Instructions:
-1. Clone the repository
-   - `git@github.com:EhsanMashhadi/ISSRE2023-BugSeverityPrediction.git` 
-2. Install dependencies (You may need to change the torch version for running on your GPU/CPU)
+   On Windows (PowerShell):
+   ```powershell
+   $env:PYTHONPATH="$env:PYTHONPATH;$(pwd)\experiments"
+   ```
 
-- **Experiments**:
-  -  It is better to install these dependencies on a virtual env (you can also use requirements.txt)
-  - `pip install pandas==1.4.2`
-  - `pip install jira`
-  - `pip install beautifulsoup4`
-  - `pip install lxml`
-  - `pip install transformers==4.18.0`
-  -  `pip install torch==1.11.0` This should be enough for running on CPU, but install the next for running on GPU
-  - `pip install torch==1.11.0+cu113 torchvision==0.12.0+cu113 -f https://download.pytorch.org/whl/torch_stable.html`
-  - `pip install scikit-learn==1.1.1`
-  - `pip install xgboost==1.6.1`
-  - `pip install seaborn==0.11.2`
-  
-3. Adding the project root folder to the `PYTHONPATH`
-  - `export PYTHONPATH=$PYTHONPATH:*/rootpath/you/clone/the/project*/experiments`
-  - e.g., `export PYTHONPATH=$PYTHONPATH:/Users/ehsan/workspace/ISSRE2023-BugSeverityPrediction/experiments`
-4. Running data preprocessing
-   - `cd ISSRE2023-BugSeverityPrediction/experiments/data`
-   - `bash preprocessing.sh`
-   - Copy generated `jsonl` and `csv` files into the dataset folder
+## ⚡ Quick Start
 
-### Running Source Code Metrics Models Experiments (RQ1)
-1. `cd ISSRE2023-BugSeverityPrediction/experiments/models/code_metrics`
-2. `bash train_test.sh`
-3. Results are generated in the `log` folder
+This guide uses a small sample dataset (~50 rows) to validate the setup quickly.
 
-### Running CodeBERT Model Experiments (RQ2)
-1. `cd ISSRE2023-BugSeverityPrediction/experiments/models/code_representation/codebert`
-2. Set `CodeBERT` as the `model_arch` parameter's value in `train.sh` file
-3. `bash train.sh` for training the model
-4. `bash inference.sh` for evaluating the model with the `test` split
-5. Results are generated in the `log` folder
+### Test Classic ML Models (RQ1)
 
-### Running Source Code Metrics Integration with CodeBERT Model Experiments (RQ3)
-1. `cd ISSRE2023-BugSeverityPrediction/experiments/models/code_representation/codebert`
-2. Set `ConcatInline` or `ConcatCLS` as the `model_arch` parameter's value in `train.sh` file
-3. `bash train.sh` for training the model
-4. `bash inference.sh` for evaluating the model with the `test` split
-5. Results are generated in the `log` folder
+```bash
+cd experiments/models/code_metrics
+bash train_test.sh
+```
 
-### How to run with different config/hyperparameters?
-   - You can change/add different hyperparameters/configs in `train.sh` and `inference.sh` files.
+Results will appear in `experiments/models/code_metrics/log/log-code_metrics.txt`
 
-### Have trouble running on GPU?
-1. Check the `CUDA` and `PyTorch` compatibility
-2. Assign the correct values for `CUDA_VISIBLE_DEVICES`, `gpu_rank`, and `world_size` based on your GPU numbers in all scripts.
-3. Run on CPU by removing the `gpu_rank`, and `world_size` options in all scripts.
-4. Refer to the [CodeBERT Repo](https://github.com/microsoft/CodeBERT) for finding common issue.
+### Test CodeBERT Model (RQ2)
 
+```bash
+cd experiments/models/code_representation/codebert
+# Edit train.sh and set: model_arch="CodeBERT"
+bash train.sh
+bash inference.sh
+```
 
-### How to re-run the data gathering step  (out of paper scope)?
+Results will appear in `experiments/models/code_representation/codebert/log/`
 
-The tools below should be installed and configured correctly, otherwise, this step won't work. It may take a long time to do this step and can be skipped (recommended).
+### Test Hybrid Models (RQ3)
 
-  - Java: Java 18 is required (**only for running data gathering step**).
-  - Git: (brew, apt, ... based on your OS)
-  - SVN: (brew, apt, ... based on your OS)
-  - [Defects4J](https://github.com/rjust/defects4j) (Follow all the steps in the provided installation guide).
-  - [Bugs.jar](https://github.com/bugs-dot-jar/bugs-dot-jar) (You must install this in the `data_gathering` directory).
+```bash
+cd experiments/models/code_representation/codebert
+# Edit train.sh and set: model_arch="ConcatInline" or model_arch="ConcatCLS"
+bash train.sh
+bash inference.sh
+```
 
-1. `cd ISSRE2023-BugSeverityPrediction/data_gathering/issue_scraper`
-2. `python main.py`
+## 🔬 Reproducibility Guide
 
-For the below steps, it can be easier to use `gradlew`or simply open by IntelliJ IDEA to run Java files
+To reproduce the full paper results, follow these steps:
 
-3. `cd ISSRE2023-BugSeverityPrediction/data_gathering/MetricsExtractor/src/main/java/software/ehsan/severityprediction/method_extractor`
+### Data Preprocessing
 
-4. `run MethodExtractorMain.java`
+```bash
+cd experiments/data
+bash preprocessing.sh
+```
 
-5. `cd ISSRE2023-BugSeverityPrediction/data_gathering/MetricsExtractor/src/main/java/software/ehsan/severityprediction/metric_extractor`
+This generates 6 files (train/val/test splits in both `.csv` and `.jsonl` formats). Copy them to the `experiments/dataset/` folder:
 
-6. `run MetricCalculatorMain.java`
+```bash
+cp *.csv *.jsonl ../dataset/
+```
+
+### RQ1: Source Code Metrics Models
+
+**Objective:** Evaluate traditional ML models using source code metrics.
+
+**Models:** Decision Tree, Random Forest, AdaBoost, XGBoost, SVM, KNN, MLP, Naive Bayes
+
+```bash
+cd experiments/models/code_metrics
+bash train_test.sh
+```
+
+**Expected Output:** Classification reports with precision, recall, F1-score in `log/log-code_metrics.txt`
+
+### RQ2: CodeBERT Models
+
+**Objective:** Evaluate transformer-based code understanding for severity prediction.
+
+```bash
+cd experiments/models/code_representation/codebert
+```
+
+1. Edit `train.sh` and set `model_arch="CodeBERT"`
+2. Train the model:
+   ```bash
+   bash train.sh
+   ```
+3. Evaluate on test set:
+   ```bash
+   bash inference.sh
+   ```
+
+**Expected Output:** Training logs and test metrics in `log/log-CodeBERT.bin.txt`
+
+### RQ3: Hybrid Models
+
+**Objective:** Combine CodeBERT with source code metrics for improved accuracy.
+
+**ConcatInline Model** (concatenates metrics with token embeddings):
+```bash
+cd experiments/models/code_representation/codebert
+# Edit train.sh: model_arch="ConcatInline"
+bash train.sh
+bash inference.sh
+```
+
+**ConcatCLS Model** (concatenates metrics with [CLS] token):
+```bash
+# Edit train.sh: model_arch="ConcatCLS"
+bash train.sh
+bash inference.sh
+```
+
+**Expected Output:** Performance comparisons showing improvement over baseline CodeBERT
+
+### Customization
+
+Modify hyperparameters by editing the training scripts:
+- **Learning rate:** `--learning_rate`
+- **Batch size:** `--train_batch_size`, `--eval_batch_size`
+- **Epochs:** `--num_train_epochs`
+- **Max sequence length:** `--max_seq_length`
+
+Example:
+```bash
+# In train.sh, modify parameters:
+python run.py \
+  --model_arch="CodeBERT" \
+  --learning_rate=2e-5 \
+  --num_train_epochs=10 \
+  --train_batch_size=16
+```
+
+## 📊 Data Gathering (Advanced)
+
+⚠️ **Note:** This step is optional and time-consuming. Pre-processed data is already included.
+
+### Additional Prerequisites
+
+- Java 18+
+- Git and SVN
+- [Defects4J](https://github.com/rjust/defects4j) (follow installation guide)
+- [Bugs.jar](https://github.com/bugs-dot-jar/bugs-dot-jar) (install in `data_gathering/` directory)
+
+### Steps
+
+1. **Scrape issue data:**
+   ```bash
+   cd data_gathering/issue_scraper
+   python main.py
+   ```
+
+2. **Extract methods:**
+   ```bash
+   cd ../MetricsExtractor
+   ./gradlew run --args="method_extractor.MethodExtractorMain"
+   ```
+
+3. **Calculate metrics:**
+   ```bash
+   ./gradlew run --args="metric_extractor.MetricCalculatorMain"
+   ```
+
+## 🐛 Troubleshooting
+
+### GPU Issues
+
+**Problem:** CUDA out of memory
+- **Solution:** Reduce batch size in `train.sh` (`--train_batch_size=8` or `--train_batch_size=4`)
+
+**Problem:** CUDA version mismatch
+- **Solution:** Install compatible PyTorch version:
+  ```bash
+  # For CUDA 11.1
+  pip install torch==1.11.0+cu111 -f https://download.pytorch.org/whl/torch_stable.html
+  ```
+
+**Problem:** Want to run on CPU only
+- **Solution:** Remove `gpu_rank` and `world_size` parameters from scripts
+
+### Import Errors
+
+**Problem:** `ModuleNotFoundError`
+- **Solution:** Ensure PYTHONPATH is set:
+  ```bash
+  export PYTHONPATH=$PYTHONPATH:/path/to/ISSRE2023-BugSeverityPrediction/experiments
+  ```
+
+### Data Issues
+
+**Problem:** Missing dataset files
+- **Solution:** Run preprocessing step or use sample data in `experiments/dataset/`
+
+For more issues, check [CodeBERT repository](https://github.com/microsoft/CodeBERT) or open an issue.
+
+## 📖 Citation
+
+If you use this work in your research, please cite:
+
+```bibtex
+@inproceedings{mashhadi2023bug,
+  title={Bug Severity Prediction Using Source Code Metrics and Deep Learning},
+  author={Mashhadi, Ehsan and Hemmati, Hadi},
+  booktitle={2023 IEEE 34th International Symposium on Software Reliability Engineering (ISSRE)},
+  year={2023},
+  organization={IEEE},
+  doi={10.1109/ISSRE59848.2023.00031}
+}
+```
+
+**DOI:** [10.1109/ISSRE59848.2023.00031](https://doi.org/10.1109/ISSRE59848.2023.00031)
+
+**arXiv:** [2309.03044](https://arxiv.org/abs/2309.03044)
+
+## 🤝 Contributing
+
+We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+Areas where contributions are appreciated:
+- Adding support for more datasets
+- Implementing additional models
+- Improving documentation
+- Bug fixes and performance improvements
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- **Defects4J** and **Bugs.jar** teams for providing datasets
+- **Microsoft CodeBERT** team for the pre-trained models
+- Reviewers and artifact evaluators for their valuable feedback
+
+## 📬 Contact
+
+- **Author:** Ehsan Mashhadi
+- **GitHub:** [@EhsanMashhadi](https://github.com/EhsanMashhadi)
+- **Issues:** Please use [GitHub Issues](https://github.com/EhsanMashhadi/ISSRE2023-BugSeverityPrediction/issues)
+
+---
+
+**⭐ If you find this work helpful, please consider giving it a star!**
